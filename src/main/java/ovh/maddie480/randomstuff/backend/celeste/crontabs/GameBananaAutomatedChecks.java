@@ -168,6 +168,7 @@ public class GameBananaAutomatedChecks {
                                                     && !"ConsistencyTracker".equals(record.file().modId) // Opens stuff in browser
                                                     && !"girlhell1999".equals(record.file().modId) // other Open URL Trigger that causes debates in banana-watch
                                                     && !"MiaoNet".equals(record.file().modId) // "open emote files" button
+                                                    && !"CelesteRanked".equals(record.file().modId) // open links and restart Celeste with specific args
                                             ) {
                                                 logger.warn("Mod {} contains Process usage", record.file().modId);
                                                 fishyProcessStuff = true;
