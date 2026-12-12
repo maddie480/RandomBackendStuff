@@ -144,6 +144,15 @@ public class ModUpdater {
 
             logger.debug("Mod listing finished, we have {} incoming files, including {} new ones", incomingFiles.size(), newFiles.size());
 
+            // carry over the featured tier from the old version of the database,
+            // since it is updated separately
+            for (ModRecord incomingMod : incomingMods) {
+                database.allMods.stream()
+                        .filter(m -> m.id.equals(incomingMod.id))
+                        .findFirst()
+                        .ifPresent(existingMod -> incomingMod.featuredTier = existingMod.featuredTier);
+            }
+
             for (FileRecord f : iterateFiles(incomingFiles)) {
                 Pair<ModRecord, FileRecord> knownFilePair = knownFiles.get(f.id);
                 if (knownFilePair != null) {
