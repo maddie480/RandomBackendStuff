@@ -219,7 +219,7 @@ public class ModUpdater {
                     () -> aiPolice.checkForChanges(database)
             ));
 
-            // OtobotMirror.run(database);
+            OtobotMirror.run(database);
             tracker.updateUpdateCheckerStatusInformation(System.currentTimeMillis() - start);
             tracker.postEndOfUpdateMessage();
         }
