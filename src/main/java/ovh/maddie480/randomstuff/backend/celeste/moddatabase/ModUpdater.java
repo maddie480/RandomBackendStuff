@@ -132,6 +132,7 @@ public class ModUpdater {
         try (ModDatabase database = new ModDatabase()) {
             UpdateCheckerTracker tracker = new UpdateCheckerTracker(database);
             AIPolice aiPolice = new AIPolice(database);
+            OrphanedModChecker orphanedModChecker = new OrphanedModChecker(database);
             tracker.startedSearchingForUpdates(replace);
 
             if (!replace) for (ModRecord r : incomingMods) tracker.modUpdatedIncrementally(r.name, r.pageUrl);
@@ -216,7 +217,8 @@ public class ModUpdater {
                     () -> banan.synchronizeFiles(database, tracker),
                     () -> banan.synchronizeImages(database, tracker),
                     () -> banan.synchronizeRichPresenceIcons(database, tracker),
-                    () -> aiPolice.checkForChanges(database)
+                    () -> aiPolice.checkForChanges(database),
+                    () -> orphanedModChecker.checkForChanges(database)
             ));
 
             OtobotMirror.run(database);
