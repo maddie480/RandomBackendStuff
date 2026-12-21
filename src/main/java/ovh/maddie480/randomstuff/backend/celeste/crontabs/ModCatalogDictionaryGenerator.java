@@ -58,7 +58,7 @@ public class ModCatalogDictionaryGenerator {
                 IOUtils.copy(is, os);
                 return null;
             }
-        });
+        }, 10);
 
         try (ZipFile file = ZipFileWithAutoEncoding.open(tempZip.toString())) {
             ZipEntry entry = file.getEntry("Loenn/lang/en_gb.lang");
