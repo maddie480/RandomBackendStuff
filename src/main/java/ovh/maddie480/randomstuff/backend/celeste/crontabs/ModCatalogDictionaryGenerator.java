@@ -28,7 +28,7 @@ public class ModCatalogDictionaryGenerator {
             toCheck = database.allMods.stream()
                     .map(m -> Arrays.stream(m.files)
                             .filter(f -> f.isLeader && Arrays.asList(f.fileListing).contains("Loenn/lang/en_gb.lang"))
-                            .map(f -> f.mainUrl)
+                            .map(f -> "https://celestemodupdater.0x0a.de/banana-mirror/" + f.mirrorName + ".zip")
                             .toList())
                     .flatMap(List::stream)
                     .toList();
@@ -58,7 +58,7 @@ public class ModCatalogDictionaryGenerator {
                 IOUtils.copy(is, os);
                 return null;
             }
-        }, 10);
+        });
 
         try (ZipFile file = ZipFileWithAutoEncoding.open(tempZip.toString())) {
             ZipEntry entry = file.getEntry("Loenn/lang/en_gb.lang");
