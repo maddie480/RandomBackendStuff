@@ -287,6 +287,7 @@ public class CrontabRunner {
                 new RunProcessParameters("[Hourly] LoennVersionLister", LoennVersionLister::update),
                 new RunProcessParameters("[Hourly] TopGGCommunicator.refreshVotes", () -> TopGGCommunicator.refreshVotes(message -> CrontabRunner.sendMessageToWebhook(SecretConstants.UPDATE_CHECKER_LOGS_HOOK, message))),
                 new RunProcessParameters("[Hourly] EverestPRLabelSlapper", () -> EverestPRLabelSlapper.main(null)),
+                new RunProcessParameters("[Hourly] ReviewsPlease", ReviewsPlease::main),
                 new RunProcessParameters("[Hourly] ModUpdater::updateFeaturedMods", ModUpdater::updateFeaturedMods),
 
                 // GameBanana automated checks

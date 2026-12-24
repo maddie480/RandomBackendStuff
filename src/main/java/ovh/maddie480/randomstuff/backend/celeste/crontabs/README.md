@@ -72,6 +72,8 @@ to Celeste is published here:
 - `OtobotMirror`: notifies [celestemods.com](https://celestemods.com) (website run by otobot1)
   when [0x0ade's mirror](https://celestemodupdater.0x0a.de) is updated, so that it can work as another mirror in the
   North America region.
+- `ReviewsPlease`: requests reviews from maddie480 on Maddie-owned repos,
+  because [there is a view for those](https://github.com/pulls/assigned) and that's just more handy.
 - `UpdateCheckerTracker`: this one is listening to anything that happens to
   the [Update Checker server](https://github.com/maddie480/EverestUpdateCheckerServer), and re-posts relevant lines to a
   Discord channel. It also calls some APIs on [maddie480.ovh](https://github.com/maddie480/RandomStuffWebsite) in order

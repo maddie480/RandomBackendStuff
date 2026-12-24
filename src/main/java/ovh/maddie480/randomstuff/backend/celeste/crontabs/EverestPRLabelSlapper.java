@@ -1,5 +1,6 @@
 package ovh.maddie480.randomstuff.backend.celeste.crontabs;
 
+import net.dv8tion.jda.api.utils.IOConsumer;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -71,18 +72,8 @@ public class EverestPRLabelSlapper {
         }
         endOfLastCallWindowsNew = new HashMap<>();
 
-        int i = 1;
-        while (true) {
-            int page = i++;
-            log.debug("Fetching PR page {}", page);
-            JSONArray list = ConnectionUtils.runWithRetry(() -> {
-                try (InputStream is = authenticatedGitHubRequest("https://api.github.com/repos/EverestAPI/Everest/pulls?page=" + page)) {
-                    return new JSONArray(new JSONTokener(is));
-                }
-            });
-            if (list.isEmpty()) break;
-            for (Object o : list) handlePullRequest((JSONObject) o);
-        }
+        iterateThroughPullRequests("EverestAPI/Everest", EverestPRLabelSlapper::handlePullRequest);
+
         try (OutputStream os = Files.newOutputStream(stateFile);
              ObjectOutputStream oos = new ObjectOutputStream(os)) {
 
@@ -91,6 +82,21 @@ public class EverestPRLabelSlapper {
 
         endOfLastCallWindowsOld = null;
         endOfLastCallWindowsNew = null;
+    }
+
+    static void iterateThroughPullRequests(String repo, IOConsumer<JSONObject> callback) throws IOException {
+        int i = 1;
+        while (true) {
+            int page = i++;
+            log.debug("Fetching PR page {}", page);
+            JSONArray list = ConnectionUtils.runWithRetry(() -> {
+                try (InputStream is = authenticatedGitHubRequest("https://api.github.com/repos/" + repo + "/pulls?page=" + page)) {
+                    return new JSONArray(new JSONTokener(is));
+                }
+            });
+            if (list.isEmpty()) break;
+            for (Object o : list) callback.accept((JSONObject) o);
+        }
     }
 
     private static void handlePullRequest(JSONObject pr) throws IOException {
@@ -172,7 +178,7 @@ public class EverestPRLabelSlapper {
         authenticatedGitHubPost("https://api.github.com/repos/EverestAPI/Everest/issues/" + prNumber + "/comments", body, 201);
     }
 
-    private static void authenticatedGitHubPost(String url, JSONObject body, int expectedResponseCode) throws IOException {
+    static void authenticatedGitHubPost(String url, JSONObject body, int expectedResponseCode) throws IOException {
         ConnectionUtils.runWithRetry(() -> {
             HttpURLConnection con = ConnectionUtils.openConnectionWithTimeout(url);
             con.setRequestMethod("POST");
