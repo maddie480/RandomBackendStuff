@@ -21,6 +21,7 @@ public class ReviewsPlease {
     public static void main() throws IOException {
         for (String repo : Arrays.asList(
                 "EverestAPI/Olympus",
+                "EverestAPI/CelesteCollabUtils2",
                 "maddie480/RandomStuffWebsite",
                 "maddie480/RandomBackendStuff",
                 "maddie480/ExtendedVariantMode",
