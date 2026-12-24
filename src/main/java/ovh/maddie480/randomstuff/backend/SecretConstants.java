@@ -81,6 +81,9 @@ public class SecretConstants {
     // Banana Watch Secret Edition (that's where the AI alerts and more contentious stuff go)
     public static final String BANANA_ILLUMINATI_HOOK;
 
+    // The Discord webhook where the Everest PR digest is posted
+    public static final String EVEREST_PR_DIGEST_DUMPING_GROUND;
+
     // hooks to call in case of issues with 0x0a.de
     public static final List<String> JADE_PLATFORM_HEALTHCHECK_HOOKS;
 
@@ -181,6 +184,7 @@ public class SecretConstants {
         UPDATE_CHECKER_HOOKS = getListOfStrings(secrets.getJSONArray("UPDATE_CHECKER_HOOKS"));
         UPDATE_CHECKER_LOGS_HOOK = secrets.getString("UPDATE_CHECKER_LOGS_HOOK");
         BANANA_ILLUMINATI_HOOK = secrets.getString("BANANA_ILLUMINATI_HOOK");
+        EVEREST_PR_DIGEST_DUMPING_GROUND = secrets.getString("EVEREST_PR_DIGEST_DUMPING_GROUND");
         JADE_PLATFORM_HEALTHCHECK_HOOKS = getListOfStrings(secrets.getJSONArray("JADE_PLATFORM_HEALTHCHECK_HOOKS"));
         NON_JADE_PLATFORM_HEALTHCHECK_HOOKS = getListOfStrings(secrets.getJSONArray("NON_JADE_PLATFORM_HEALTHCHECK_HOOKS"));
 

@@ -210,6 +210,7 @@ public class CrontabRunner {
                 new RunProcessParameters("[Daily] TASCheckUpdate", TASCheckUpdate::main),
                 new RunProcessParameters("[Daily] TranslationViewer.triggerRefresh", TranslationViewerCheck::triggerRefresh),
                 new RunProcessParameters("[Daily] RefreshMapEditorVanillaEntities", RefreshMapEditorVanillaEntities::checkForAhornPlugins),
+                new RunProcessParameters("[Daily] EverestPRDigest", EverestPRDigest::main),
 
                 // Health checks
                 new RunProcessParameters("[Daily] checkUnapprovedCategories", GameBananaAutomatedChecks::checkUnapprovedCategories),
