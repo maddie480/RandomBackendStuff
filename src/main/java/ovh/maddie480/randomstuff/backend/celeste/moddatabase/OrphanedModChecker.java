@@ -135,12 +135,12 @@ public class OrphanedModChecker {
             Set<String> extraOrphans = new TreeSet<>(the.getValue());
             before.forEach(extraOrphans::remove);
             if (!extraOrphans.isEmpty()) {
-                yell(the.getKey(), extraOrphans);
+                yell(database, the.getKey(), extraOrphans);
             }
         }
     }
 
-    private static void yell(String dependencyId, Set<String> extraOrphans) {
+    private static void yell(ModDatabase database, String dependencyId, Set<String> extraOrphans) {
         try {
             for (String webhook : SecretConstants.GAMEBANANA_ISSUES_ALERT_HOOKS) {
                 ConnectionUtils.runWithRetry(() -> {
@@ -148,7 +148,7 @@ public class OrphanedModChecker {
                             webhook,
                             "https://raw.githubusercontent.com/maddie480/RandomBackendStuff/main/webhook-avatars/gamebanana.png",
                             "Banana Watch",
-                            formatMessage(dependencyId, extraOrphans)
+                            formatMessage(database, dependencyId, extraOrphans)
                     );
                     return null;
                 });
@@ -158,7 +158,7 @@ public class OrphanedModChecker {
         }
     }
 
-    private static String formatMessage(String dependencyId, Set<String> extraOrphans) {
+    private static String formatMessage(ModDatabase database, String dependencyId, Set<String> extraOrphans) {
         StringBuilder message = new StringBuilder(":warning: ");
         int i = 0;
         for (String orphan : extraOrphans) {
@@ -166,7 +166,7 @@ public class OrphanedModChecker {
                 if (i == extraOrphans.size() - 1) message.append(" and ");
                 else message.append(", ");
             }
-            message.append("**").append(orphan).append("**");
+            message.append(linkToMod(database, orphan));
             i++;
             if (i == 4 && extraOrphans.size() != 5) {
                 message.append(" and **").append(extraOrphans.size() - i).append("** others");
@@ -175,7 +175,17 @@ public class OrphanedModChecker {
         }
         if (extraOrphans.size() == 1) message.append(" has a new unsatisfied dependency");
         else message.append(" have new unsatisfied dependencies");
-        message.append(" on **").append(dependencyId).append("**!");
+        message.append(" on ").append(linkToMod(database, dependencyId)).append("!");
         return message.toString();
+    }
+
+    private static String linkToMod(ModDatabase database, String modId) {
+        String link = database.listLatestVersions().stream()
+                .filter(mf -> mf.file().modId.equals(modId))
+                .findFirst()
+                .map(mf -> mf.mod().pageUrl)
+                .orElseThrow();
+
+        return "[" + modId + "](<" + link + ">)";
     }
 }
