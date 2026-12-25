@@ -750,6 +750,35 @@ public class GameBananaAutomatedChecks {
         }
     }
 
+    public static void checkBannedModList() throws IOException {
+        try (ModDatabase database = new ModDatabase()) {
+            String bannedMods = database.allMods.stream()
+                    // take the mod ids of all manually-banned files, in alphabetical order
+                    .map(m -> Arrays.stream(m.files)
+                            .filter(f -> f.bannedFromBeingLeader)
+                            .toList())
+                    .flatMap(List::stream)
+                    .map(m -> m.modId)
+                    .sorted()
+                    .distinct()
+                    // only keep those that do NOT currently have an active version
+                    .filter(m -> database.listLatestVersions().stream()
+                            .noneMatch(mf -> mf.file().modId.equals(m)))
+                    .collect(Collectors.joining("\n"));
+
+            if (!bannedMods.equals("""
+                    ThreeMinuteEverestLoadDelayHelper
+                    modthatclosesthegamewhenitopenshelper
+                    muffinHacksV1""")) {
+
+                WebhookExecutor.executeWebhook(SecretConstants.UPDATE_CHECKER_LOGS_HOOK,
+                        "https://raw.githubusercontent.com/maddie480/RandomBackendStuff/main/webhook-avatars/gamebanana.png",
+                        "Banana Watch",
+                        ":warning: The banned mods list changed:\n```\n" + bannedMods + "\n```");
+            }
+        }
+    }
+
     private static String formatLoop(List<String> key) {
         // if there's an A > B > C loop, we're also bound to find B > C > A and C > A > B.
         // so just move the first mod in the alphabetical order first in the loop.

@@ -7,7 +7,6 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ovh.maddie480.randomstuff.backend.celeste.crontabs.GitHubMirror;
-import ovh.maddie480.randomstuff.backend.celeste.crontabs.OrphanedModChecker;
 import ovh.maddie480.randomstuff.backend.celeste.crontabs.OtobotMirror;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.model.*;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.providers.GameBananaModProvider;
