@@ -203,8 +203,9 @@ public class OrphanedModChecker {
                 .filter(mf -> mf.file().modId.equals(modId))
                 .findFirst()
                 .map(mf -> mf.mod().pageUrl)
-                .orElseThrow();
+                .orElse(null);
 
+        if (link == null) return modId;
         return "[" + modId + "](<" + link + ">)";
     }
 }
