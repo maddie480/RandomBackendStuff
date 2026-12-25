@@ -205,7 +205,7 @@ public class OrphanedModChecker {
                 .map(mf -> mf.mod().pageUrl)
                 .orElse(null);
 
-        if (link == null) return modId;
-        return "[" + modId + "](<" + link + ">)";
+        if (link == null) return "**" + modId + "**";
+        return "**[" + modId + "](<" + link + ">)**";
     }
 }
