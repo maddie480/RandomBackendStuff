@@ -11,6 +11,7 @@ import ovh.maddie480.randomstuff.backend.utils.WebhookExecutor;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -25,6 +26,8 @@ public class EverestPRDigest {
     }
 
     public static void main() throws IOException {
+        if (ZonedDateTime.now().getDayOfWeek() != DayOfWeek.SUNDAY) return;
+
         String now = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
         File digestRecord = new File("last_digest.txt");
         { // check if we already sent the digest today
