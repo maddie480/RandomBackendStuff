@@ -43,6 +43,8 @@ public class PrivateDiscordJanitor {
                 message -> message.getAuthor().getIdLong() == 497138464316325889L);
         cleanupChannel(551822297573490749L, OffsetDateTime.now(),
                 message -> message.getAuthor().getEffectiveName().equals("Bot Membership Notifier"));
+        cleanupChannel(445236692136230943L, OffsetDateTime.now(),
+                message -> message.getAuthor().getEffectiveName().equals("disc-webhook.sh"));
     }
 
     private void cleanupChannel(final long channelId, final OffsetDateTime delay, Predicate<Message> filter) {
