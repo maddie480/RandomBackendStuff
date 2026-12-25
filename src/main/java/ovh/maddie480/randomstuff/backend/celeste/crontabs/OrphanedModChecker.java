@@ -1,13 +1,19 @@
-package ovh.maddie480.randomstuff.backend.celeste.moddatabase;
+package ovh.maddie480.randomstuff.backend.celeste.crontabs;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ovh.maddie480.randomstuff.backend.SecretConstants;
+import ovh.maddie480.randomstuff.backend.celeste.moddatabase.ModDatabase;
 import ovh.maddie480.randomstuff.backend.utils.ConnectionUtils;
 import ovh.maddie480.randomstuff.backend.utils.WebhookExecutor;
 
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -120,23 +126,36 @@ public class OrphanedModChecker {
     }
 
     private final Map<String, List<String>> initialState;
+    private final Path stateFile = Paths.get("previous_orphaned_mod_state.ser");
 
-    public OrphanedModChecker(ModDatabase database) {
-        log.info("Listing existing orphan mods...");
-        initialState = listUnsatisfiedDependencies(database);
+    public OrphanedModChecker() {
+        log.info("Loading existing orphan mods...");
+        Map<String, List<String>> existing = null;
+        try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(stateFile))) {
+            existing = (Map<String, List<String>>) ois.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            log.error("Failed to load previous state for OrphanedModChecker", e);
+        }
+        initialState = existing;
     }
 
-    public void checkForChanges(ModDatabase database) {
+    public void checkForChanges(ModDatabase database) throws IOException {
         log.info("Checking for new orphan mods...");
         Map<String, List<String>> newState = listUnsatisfiedDependencies(database);
 
-        for (Map.Entry<String, List<String>> the : newState.entrySet()) {
-            List<String> before = initialState.getOrDefault(the.getKey(), Collections.emptyList());
-            Set<String> extraOrphans = new TreeSet<>(the.getValue());
-            before.forEach(extraOrphans::remove);
-            if (!extraOrphans.isEmpty()) {
-                yell(database, the.getKey(), extraOrphans);
+        if (initialState != null) {
+            for (Map.Entry<String, List<String>> the : newState.entrySet()) {
+                List<String> before = initialState.getOrDefault(the.getKey(), Collections.emptyList());
+                Set<String> extraOrphans = new TreeSet<>(the.getValue());
+                before.forEach(extraOrphans::remove);
+                if (!extraOrphans.isEmpty()) {
+                    yell(database, the.getKey(), extraOrphans);
+                }
             }
+        }
+
+        try (ObjectOutputStream oos = new ObjectOutputStream(Files.newOutputStream(stateFile))) {
+            oos.writeObject(newState);
         }
     }
 

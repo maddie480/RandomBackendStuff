@@ -7,6 +7,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ovh.maddie480.randomstuff.backend.celeste.crontabs.GitHubMirror;
+import ovh.maddie480.randomstuff.backend.celeste.crontabs.OrphanedModChecker;
 import ovh.maddie480.randomstuff.backend.celeste.crontabs.OtobotMirror;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.model.*;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.providers.GameBananaModProvider;
@@ -132,7 +133,6 @@ public class ModUpdater {
         try (ModDatabase database = new ModDatabase()) {
             UpdateCheckerTracker tracker = new UpdateCheckerTracker(database);
             AIPolice aiPolice = new AIPolice(database);
-            OrphanedModChecker orphanedModChecker = new OrphanedModChecker(database);
             tracker.startedSearchingForUpdates(replace);
 
             if (!replace) for (ModRecord r : incomingMods) tracker.modUpdatedIncrementally(r.name, r.pageUrl);
@@ -217,8 +217,7 @@ public class ModUpdater {
                     () -> banan.synchronizeFiles(database, tracker),
                     () -> banan.synchronizeImages(database, tracker),
                     () -> banan.synchronizeRichPresenceIcons(database, tracker),
-                    () -> aiPolice.checkForChanges(database),
-                    () -> orphanedModChecker.checkForChanges(database)
+                    () -> aiPolice.checkForChanges(database)
             ));
 
             OtobotMirror.run(database);

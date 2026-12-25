@@ -11,10 +11,12 @@ import org.yaml.snakeyaml.representer.Representer;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.model.CategoryRecord;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.model.FileRecord;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.model.ModRecord;
+import ovh.maddie480.randomstuff.backend.utils.ConnectionUtils;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.ArrayList;
@@ -51,7 +53,7 @@ public class ModDatabase implements AutoCloseable {
     public ModDatabase() throws IOException {
         acquireDatabaseLock();
 
-        try (BufferedReader br = Files.newBufferedReader(databaseFile, StandardCharsets.UTF_8)) {
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(ConnectionUtils.openStreamWithTimeout("https://maddie480.ovh/celeste/mod_database.yaml")))) {
             logger.debug("Loading mod database...");
             this.allMods = yaml.load(br);
         } catch (IOException e) {
