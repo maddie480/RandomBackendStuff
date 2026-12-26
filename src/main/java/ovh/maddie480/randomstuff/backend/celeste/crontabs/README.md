@@ -62,8 +62,6 @@ to Celeste is published here:
 - `ModCatalogDictionaryGenerator`: a utility that checks language files in entity plugins in order to build a dictionary
   (ID => name). It is used when the [Custom Entity Catalog](https://maddie480.ovh/celeste/custom-entity-catalog) is
   generated.
-- `ModImageLinkDomainCollector`: collects a list of image origins in the mod descriptions, and check if it changed, to
-  adjust the Content-Security-Policy of the frontend.
 - `OlympusNewsUpdateChecker`: checks the [Olympus](https://github.com/EverestAPI/Olympus) news feed (that comes
   from [the
   `olympusnews` folder of the EverestAPI.github.io repository](https://github.com/EverestAPI/EverestAPI.github.io/tree/main/olympusnews)),

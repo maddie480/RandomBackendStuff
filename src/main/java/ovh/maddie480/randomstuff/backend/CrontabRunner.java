@@ -250,7 +250,6 @@ public class CrontabRunner {
                 new RunProcessParameters("[Daily] TimezoneBot.checkIfEnoughUsers", TimezoneBot::checkIfEnoughUsers),
                 new RunProcessParameters("[Daily] TranslationViewer.check", TranslationViewerCheck::main),
                 new RunProcessParameters("[Daily] checkHasEverestYamlConsistency", CelesteStuffHealthCheck::checkHasEverestYamlConsistency),
-                new RunProcessParameters("[Daily] ModImageLinkDomainCollector", ModImageLinkDomainCollector::main),
 
                 // Non-Celeste stuff
                 new RunProcessParameters("[Daily] LNJBot.healthCheck", LNJBot::healthCheck),
