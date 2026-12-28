@@ -212,6 +212,7 @@ public class CrontabRunner {
                 new RunProcessParameters("[Daily] RefreshMapEditorVanillaEntities", RefreshMapEditorVanillaEntities::checkForAhornPlugins),
                 new RunProcessParameters("[Daily] EverestPRDigest", EverestPRDigest::main),
                 new RunProcessParameters("[Daily] checkBannedModList", GameBananaAutomatedChecks::checkBannedModList),
+                new RunProcessParameters("[Daily] ModBrowserCamo", ModBrowserCamo::main),
 
                 // Health checks
                 new RunProcessParameters("[Daily] checkUnapprovedCategories", GameBananaAutomatedChecks::checkUnapprovedCategories),

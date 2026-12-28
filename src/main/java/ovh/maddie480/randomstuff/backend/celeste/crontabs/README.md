@@ -59,6 +59,9 @@ to Celeste is published here:
   links, user profile links, and user avatar links.
 - `MastodonUpdateChecker`: a bot that checks every hour for new posts on several Mastodon accounts, and posts to various
   places through webhooks if it happens.
+- `ModBrowserCamo`: fetches images included in mod descriptions for display in the Mod Browser without fetching from an
+  external website. GitHub turns embedded images from external websites into links to `camo.githubusercontent.com`,
+  presumably for similar reasons.
 - `ModCatalogDictionaryGenerator`: a utility that checks language files in entity plugins in order to build a dictionary
   (ID => name). It is used when the [Custom Entity Catalog](https://maddie480.ovh/celeste/custom-entity-catalog) is
   generated.

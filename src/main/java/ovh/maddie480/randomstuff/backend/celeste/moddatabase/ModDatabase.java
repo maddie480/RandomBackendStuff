@@ -51,6 +51,9 @@ public class ModDatabase implements AutoCloseable {
     public ModDatabase() throws IOException {
         acquireDatabaseLock();
 
+        // try (BufferedReader br = new BufferedReader(new InputStreamReader(
+        //         ConnectionUtils.openStreamWithTimeout("https://maddie480.ovh/celeste/mod_database.yaml"),
+        //         StandardCharsets.UTF_8))) {
         try (BufferedReader br = Files.newBufferedReader(databaseFile, StandardCharsets.UTF_8)) {
             logger.debug("Loading mod database...");
             this.allMods = yaml.load(br);
