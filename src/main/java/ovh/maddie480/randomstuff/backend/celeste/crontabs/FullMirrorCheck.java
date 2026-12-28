@@ -2,6 +2,7 @@ package ovh.maddie480.randomstuff.backend.celeste.crontabs;
 
 import org.apache.commons.io.function.IORunnable;
 import org.apache.commons.io.function.IOSupplier;
+import org.apache.commons.lang3.tuple.Pair;
 import org.json.JSONArray;
 import org.json.JSONTokener;
 import org.slf4j.Logger;
@@ -65,6 +66,40 @@ public class FullMirrorCheck {
             }, entry, filesToBonk, allGood), allGood));
         }
 
+        {
+            logger.debug("Checking match between main sources and updater database");
+            Map<String, Pair<String, String>> hashes;
+            try (ModDatabase database = new ModDatabase()) {
+                hashes = database.listLatestVersions().stream()
+                        .collect(Collectors.toMap(
+                                mf -> mf.file().mirrorName,
+                                mf -> Pair.of(mf.file().xxHash, mf.file().mainUrl)
+                        ));
+            }
+            doTheParallelStuff(hashes.entrySet(), entry -> {
+                String actualHash;
+                try {
+                    actualHash = ConnectionUtils.runWithRetry(() -> {
+                        try (InputStream is = new BufferedInputStream(ConnectionUtils.openStreamWithTimeout(entry.getValue().getRight()))) {
+                            return ModUpdater.computeXXHash(is);
+                        }
+                    }, 10);
+                } catch (Exception e) {
+                    // doing our best effort, but GameBanana isn't exactly cooperative
+                    logger.error("Could not download mod {} from main source, skipping", entry.getKey());
+                    return;
+                }
+
+                if (!actualHash.equals(entry.getValue().getLeft())) {
+                    logger.error("Hash doesn't match for file {}", entry.getKey());
+                    synchronized (filesToBonk) {
+                        filesToBonk.add(entry.getKey());
+                    }
+                    allGood.set(false);
+                }
+            });
+        }
+
         bonkFiles(filesToBonk,
                 (mod, name) -> Arrays.stream(mod.files)
                         .filter(f -> name.equals(f.mirrorName)),
@@ -122,15 +157,10 @@ public class FullMirrorCheck {
 
     private static void retryAndCatch(IORunnable thing, AtomicBoolean allGood) {
         try {
-            for (int i = 1; i < 10; i++) {
-                try {
-                    thing.run();
-                    return;
-                } catch (IOException e) {
-                    Thread.sleep(i * 5000);
-                }
-            }
-            thing.run();
+            ConnectionUtils.runWithRetry(() -> {
+                thing.run();
+                return null;
+            }, 10);
         } catch (Exception e) {
             logger.error("Could not process item", e);
             allGood.set(false);
