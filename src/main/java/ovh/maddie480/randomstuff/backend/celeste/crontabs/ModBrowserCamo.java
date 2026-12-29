@@ -4,6 +4,7 @@ import org.apache.commons.io.IOUtils;
 import org.jsoup.Jsoup;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ovh.maddie480.randomstuff.backend.SecretConstants;
 import ovh.maddie480.randomstuff.backend.celeste.moddatabase.ModDatabase;
 import ovh.maddie480.randomstuff.backend.utils.ConnectionUtils;
 
@@ -17,10 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -65,8 +63,25 @@ public class ModBrowserCamo {
     }
 
     private static String attemptDownloading(String imageUrl) throws IOException {
-        log.debug("Attempting to download: {}", imageUrl);
-        HttpURLConnection conn = ConnectionUtils.openConnectionWithTimeout(imageUrl);
+        final String imageUrlOriginal = imageUrl;
+
+        HttpURLConnection conn;
+        {
+            boolean auth = false;
+            if (imageUrl.matches("^https://i.imgur.com/[0-9a-zA-Z.]+$")) {
+                // Imgur blocks OVH, so images are downloaded elsewhere and put on Nextcloud instead
+                auth = true;
+                imageUrl = "https://nextcloud.maddie480.ovh/remote.php/dav/files/maddie/S3-Storage" +
+                        "/Archives/Celeste/mod-browser-camo-imgur/" + imageUrl.substring(20);
+            }
+
+            log.debug("Attempting to download: {}", imageUrl);
+            conn = ConnectionUtils.openConnectionWithTimeout(imageUrl);
+            if (auth) {
+                conn.setRequestProperty("Authorization", "Basic " + Base64.getEncoder().encodeToString(
+                        SecretConstants.NEXTCLOUD_LOGIN.getBytes(StandardCharsets.UTF_8)));
+            }
+        }
 
         String contentType = conn.getHeaderField("Content-Type");
         if (contentType == null || !contentType.matches("^image/[a-z]+$")) {
@@ -75,7 +90,7 @@ public class ModBrowserCamo {
         }
 
         long contentLength = conn.getContentLengthLong();
-        String targetFileName = URLEncoder.encode(imageUrl, StandardCharsets.UTF_8) + "." + contentType.substring(contentType.indexOf("/") + 1);
+        String targetFileName = URLEncoder.encode(imageUrlOriginal, StandardCharsets.UTF_8) + "." + contentType.substring(contentType.indexOf("/") + 1);
         Path targetFile = baseDirectory.resolve(targetFileName);
         try (InputStream is = conn.getInputStream();
              OutputStream os = Files.newOutputStream(targetFile)) {
