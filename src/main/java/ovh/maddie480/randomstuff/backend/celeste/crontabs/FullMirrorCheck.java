@@ -77,26 +77,33 @@ public class FullMirrorCheck {
                         ));
             }
             doTheParallelStuff(hashes.entrySet(), entry -> {
-                String actualHash;
-                try {
-                    actualHash = ConnectionUtils.runWithRetry(() -> {
-                        try (InputStream is = new BufferedInputStream(ConnectionUtils.openStreamWithTimeout(entry.getValue().getRight()))) {
-                            return ModUpdater.computeXXHash(is);
-                        }
-                    }, 10);
-                } catch (Exception e) {
-                    // doing our best effort, but GameBanana isn't exactly cooperative
-                    logger.error("Could not download mod {} from main source, skipping", entry.getKey());
-                    return;
+                // GameBanana is extremely uncooperative, so we want to thoroughly check that
+                // the hash ACTUALLY doesn't match for real before invalidating the file
+                // so we're going to check it TEN TIMES
+                for (int i = 0; i < 10; i++) {
+                    String actualHash;
+                    try {
+                        actualHash = ConnectionUtils.runWithRetry(() -> {
+                            try (InputStream is = new BufferedInputStream(ConnectionUtils.openStreamWithTimeout(entry.getValue().getRight()))) {
+                                return ModUpdater.computeXXHash(is);
+                            }
+                        }, 10);
+                    } catch (Exception e) {
+                        // doing our best effort, but GameBanana isn't exactly cooperative
+                        logger.error("Could not download mod {} from main source, skipping", entry.getKey());
+                        return;
+                    }
+
+                    if (actualHash.equals(entry.getValue().getLeft())) {
+                        return;
+                    }
                 }
 
-                if (!actualHash.equals(entry.getValue().getLeft())) {
-                    logger.error("Hash doesn't match for file {}", entry.getKey());
-                    synchronized (filesToBonk) {
-                        filesToBonk.add(entry.getKey());
-                    }
-                    allGood.set(false);
+                logger.error("Hash doesn't match for file {}", entry.getKey());
+                synchronized (filesToBonk) {
+                    filesToBonk.add(entry.getKey());
                 }
+                allGood.set(false);
             });
         }
 
@@ -151,6 +158,12 @@ public class FullMirrorCheck {
         }
 
         if (!allGood.get()) {
+            try {
+                CheckFilesToRemirror.main();
+            } catch (Exception e) {
+                logger.error("Could not run CheckFilesToRemirror", e);
+            }
+
             throw new IOException("Some mirror checks failed! Check logs for more details.");
         }
     }
