@@ -77,9 +77,6 @@ public class FullMirrorCheck {
                         ));
             }
             doTheParallelStuff(hashes.entrySet(), entry -> {
-                // those files are gone from GameBanana and only survive on the mirrors... ignore them
-                if (Arrays.asList("884016", "1810166").contains(entry.getKey())) return;
-
                 // GameBanana is extremely uncooperative, so we want to thoroughly check that
                 // the hash ACTUALLY doesn't match for real before invalidating the file
                 // so we're going to check it TEN TIMES
