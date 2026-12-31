@@ -60,6 +60,8 @@ public class ModBrowserCamo {
                 log.info("Deleted file {}", f.getFileName());
             }
         }
+
+        check();
     }
 
     private static String attemptDownloading(String imageUrl) throws IOException {
@@ -104,5 +106,20 @@ public class ModBrowserCamo {
         ImageIO.read(targetFile.toFile());
         log.info("Successfully downloaded {} to {}", imageUrl, targetFileName);
         return targetFileName;
+    }
+
+
+    private static void check() throws IOException {
+        final String url = "https://maddie480.ovh/img/crab_intensifies.png";
+        try (InputStream original = ConnectionUtils.openStreamWithTimeout(url);
+             InputStream camo = ConnectionUtils.openStreamWithTimeout("https://maddie480.ovh/celeste/mod-browser-camo?" + url)) {
+
+            int a, b;
+            do {
+                a = original.read();
+                b = camo.read();
+                if (a != b) throw new IOException("original and camo mismatch");
+            } while (a != -1);
+        }
     }
 }
