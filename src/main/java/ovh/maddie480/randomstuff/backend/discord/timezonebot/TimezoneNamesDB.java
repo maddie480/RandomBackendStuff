@@ -54,6 +54,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("CET", "UTC+1");
         TIMEZONE_MAP.put("EASST", "UTC-5");
         TIMEZONE_MAP.put("French Southern and Antarctic Time", "UTC+5");
+        TIMEZONE_MAP.put("Manitoba Standard Time", "UTC-5");
         TIMEZONE_MAP.put("French Guiana Time", "UTC-3");
         TIMEZONE_MAP.put("Amazon Summer Time", "UTC-3");
         TIMEZONE_MAP.put("A", "UTC+1");
@@ -75,6 +76,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("P", "UTC-3");
         TIMEZONE_MAP.put("Q", "UTC-4");
         TIMEZONE_MAP.put("R", "UTC-5");
+        TIMEZONE_MAP.put("ABT", "UTC-6");
         TIMEZONE_MAP.put("S", "UTC-6");
         TIMEZONE_MAP.put("SAMT", "UTC+4");
         TIMEZONE_MAP.put("T", "UTC-7");
@@ -97,6 +99,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("Pyongyang Time", "UTC+08:30");
         TIMEZONE_MAP.put("Kamchatka Summer Time", "UTC+12");
         TIMEZONE_MAP.put("Kosrae Time", "UTC+11");
+        TIMEZONE_MAP.put("YST", "UTC-7");
         TIMEZONE_MAP.put("RET", "UTC+4");
         TIMEZONE_MAP.put("SGT", "UTC+8");
         TIMEZONE_MAP.put("X-ray Time Zone", "UTC-11");
@@ -126,6 +129,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("Singapore Time", "UTC+8");
         TIMEZONE_MAP.put("ULAST", "UTC+9");
         TIMEZONE_MAP.put("TKT", "UTC+13");
+        TIMEZONE_MAP.put("PCT", "UTC-7");
         TIMEZONE_MAP.put("Brunei Darussalam Time", "UTC+8");
         TIMEZONE_MAP.put("Chamorro Standard Time", "UTC+10");
         TIMEZONE_MAP.put("Western Argentine Summer Time", "UTC-3");
@@ -145,6 +149,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("Ecuador Time", "UTC-5");
         TIMEZONE_MAP.put("LHST", "UTC+10:30");
         TIMEZONE_MAP.put("PET", "UTC-5");
+        TIMEZONE_MAP.put("Yukon Standard Time", "UTC-7");
         TIMEZONE_MAP.put("AWST", "UTC+8");
         TIMEZONE_MAP.put("NZST", "UTC+12");
         TIMEZONE_MAP.put("SAST", "UTC+2");
@@ -188,6 +193,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("Chatham Island Daylight Time", "UTC+13:45");
         TIMEZONE_MAP.put("PHT", "UTC+8");
         TIMEZONE_MAP.put("Central European Summer Time", "UTC+2");
+        TIMEZONE_MAP.put("MBT", "UTC-5");
         TIMEZONE_MAP.put("NDT", "UTC-02:30");
         TIMEZONE_MAP.put("EST", "UTC-5");
         TIMEZONE_MAP.put("Israel Daylight Time", "UTC+3");
@@ -235,6 +241,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("CHUT", "UTC+10");
         TIMEZONE_MAP.put("Wake Time", "UTC+12");
         TIMEZONE_MAP.put("CHADT", "UTC+13:45");
+        TIMEZONE_MAP.put("Pacific Time", "UTC-7");
         TIMEZONE_MAP.put("Japan Standard Time", "UTC+9");
         TIMEZONE_MAP.put("Line Islands Time", "UTC+14");
         TIMEZONE_MAP.put("Suriname Time", "UTC-3");
@@ -291,6 +298,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("YAKT", "UTC+9");
         TIMEZONE_MAP.put("CEST", "UTC+2");
         TIMEZONE_MAP.put("Kilo Time Zone", "UTC+10");
+        TIMEZONE_MAP.put("Alberta Time", "UTC-6");
         TIMEZONE_MAP.put("Bangladesh Standard Time", "UTC+6");
         TIMEZONE_MAP.put("South Georgia Time", "UTC-2");
         TIMEZONE_MAP.put("Central Africa Time", "UTC+2");
@@ -313,6 +321,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("Easter Island Standard Time", "UTC-6");
         TIMEZONE_MAP.put("Krasnoyarsk Time", "UTC+7");
         TIMEZONE_MAP.put("Western Sahara Standard Time", "UTC+0");
+        TIMEZONE_MAP.put("Northwest Territories Time", "UTC-6");
         TIMEZONE_MAP.put("AQTT", "UTC+5");
         TIMEZONE_MAP.put("BRST", "UTC-2");
         TIMEZONE_MAP.put("PST", "UTC-8");
@@ -387,6 +396,7 @@ public class TimezoneNamesDB {
         TIMEZONE_MAP.put("West Africa Summer Time", "UTC+2");
         TIMEZONE_MAP.put("Afghanistan Time", "UTC+04:30");
         TIMEZONE_MAP.put("Newfoundland Standard Time", "UTC-03:30");
+        TIMEZONE_MAP.put("NTT", "UTC-6");
         TIMEZONE_MAP.put("Tokelau Time", "UTC+13");
         TIMEZONE_MAP.put("MAWT", "UTC+5");
         TIMEZONE_MAP.put("GFT", "UTC-3");
@@ -524,6 +534,7 @@ public class TimezoneNamesDB {
         TIMEZONE_FULL_NAMES.put("P", "Papa Time Zone");
         TIMEZONE_FULL_NAMES.put("Q", "Quebec Time Zone");
         TIMEZONE_FULL_NAMES.put("R", "Romeo Time Zone");
+        TIMEZONE_FULL_NAMES.put("ABT", "Alberta Time");
         TIMEZONE_FULL_NAMES.put("S", "Sierra Time Zone");
         TIMEZONE_FULL_NAMES.put("SAMT", "Samara Time");
         TIMEZONE_FULL_NAMES.put("T", "Tango Time Zone");
@@ -541,6 +552,7 @@ public class TimezoneNamesDB {
         TIMEZONE_FULL_NAMES.put("ACT", "Acre Time");
         TIMEZONE_FULL_NAMES.put("KGT", "Kyrgyzstan Time");
         TIMEZONE_FULL_NAMES.put("ICT", "Indochina Time");
+        TIMEZONE_FULL_NAMES.put("YST", "Yukon Standard Time");
         TIMEZONE_FULL_NAMES.put("CXT", "Christmas Island Time");
         TIMEZONE_FULL_NAMES.put("RET", "Reunion Time");
         TIMEZONE_FULL_NAMES.put("SGT", "Singapore Time");
@@ -561,6 +573,7 @@ public class TimezoneNamesDB {
         TIMEZONE_FULL_NAMES.put("MMT", "Myanmar Time");
         TIMEZONE_FULL_NAMES.put("ULAST", "Ulaanbaatar Summer Time");
         TIMEZONE_FULL_NAMES.put("TKT", "Tokelau Time");
+        TIMEZONE_FULL_NAMES.put("PCT", "Pacific Time");
         TIMEZONE_FULL_NAMES.put("HOVST", "Hovd Summer Time");
         TIMEZONE_FULL_NAMES.put("WAT", "West Africa Time");
         TIMEZONE_FULL_NAMES.put("AFT", "Afghanistan Time");
@@ -609,6 +622,7 @@ public class TimezoneNamesDB {
         TIMEZONE_FULL_NAMES.put("VLAT", "Vladivostok Time");
         TIMEZONE_FULL_NAMES.put("QYZT", "Qyzylorda Time");
         TIMEZONE_FULL_NAMES.put("WET", "Western European Time");
+        TIMEZONE_FULL_NAMES.put("NTT", "Northwest Territories Time");
         TIMEZONE_FULL_NAMES.put("MAWT", "Mawson Time");
         TIMEZONE_FULL_NAMES.put("GFT", "French Guiana Time");
         TIMEZONE_FULL_NAMES.put("AWDT", "Australian Western Daylight Time");
@@ -616,6 +630,7 @@ public class TimezoneNamesDB {
         TIMEZONE_FULL_NAMES.put("IRDT", "Iran Daylight Time");
         TIMEZONE_FULL_NAMES.put("YEKT", "Yekaterinburg Time");
         TIMEZONE_FULL_NAMES.put("PHT", "Philippine Time");
+        TIMEZONE_FULL_NAMES.put("MBT", "Manitoba Standard Time");
         TIMEZONE_FULL_NAMES.put("MSD", "Moscow Daylight Time");
         TIMEZONE_FULL_NAMES.put("NDT", "Newfoundland Daylight Time");
         TIMEZONE_FULL_NAMES.put("MSK", "Moscow Standard Time");

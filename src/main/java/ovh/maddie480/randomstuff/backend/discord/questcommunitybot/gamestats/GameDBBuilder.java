@@ -14,20 +14,18 @@ import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Scanner;
 
 public class GameDBBuilder {
-    static void main(String[] args) throws IOException, InterruptedException {
+    static void main() throws IOException, InterruptedException {
         Path outputFile = Paths.get("../games.json");
         if (Files.exists(outputFile)) {
             System.out.println("Output file already exists, skipping");
             return;
         }
 
-        String discordToken = System.getenv("DISCORD_TOKEN");
-        if (discordToken == null) {
-            System.out.println("DISCORD_TOKEN not passed, skipping");
-            return;
-        }
+        System.out.println("gimme token");
+        String discordToken = new Scanner(System.in).nextLine();
 
         JSONArray gameDB;
         try (InputStream is = ConnectionUtils.openStreamWithTimeout("https://discord.com/api/v9/applications/detectable")) {
