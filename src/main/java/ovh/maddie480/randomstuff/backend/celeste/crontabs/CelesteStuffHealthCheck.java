@@ -55,6 +55,7 @@ public class CelesteStuffHealthCheck {
         int latestStable = -1;
         int latestBeta = -1;
         int latestDev = -1;
+        int latestDev15 = -1;
 
         try (InputStream is = Files.newInputStream(Paths.get("/shared/celeste/everest-versions.json"))) {
             JSONArray versionList = new JSONArray(new JSONTokener(is));
@@ -64,6 +65,7 @@ public class CelesteStuffHealthCheck {
 
                 switch (versionObj.getString("branch")) {
                     case "dev" -> latestDev = Math.max(latestDev, versionObj.getInt("version"));
+                    case "dev-1.5" -> latestDev15 = Math.max(latestDev15, versionObj.getInt("version"));
                     case "beta" -> latestBeta = Math.max(latestBeta, versionObj.getInt("version"));
                     case "stable" -> latestStable = Math.max(latestStable, versionObj.getInt("version"));
                 }
@@ -82,6 +84,10 @@ public class CelesteStuffHealthCheck {
             throw new IOException("There is no Everest dev version :a:");
         }
         log.debug("Latest Everest dev version: {}", latestDev);
+        if (latestDev15 == -1) {
+            throw new IOException("There is no Everest dev-1.5 version :a:");
+        }
+        log.debug("Latest Everest dev-1.5 version: {}", latestDev15);
 
         // check the last version we sent an SRC notification for.
         int savedLatestEverest = Integer.parseInt(FileUtils.readFileToString(new File("latest_everest.txt"), UTF_8));
@@ -105,13 +111,15 @@ public class CelesteStuffHealthCheck {
         Files.writeString(Paths.get("/shared/celeste/latest-everest-versions.json"), new JSONObject(ImmutableMap.of(
                 "stable", latestStable,
                 "beta", latestBeta,
-                "dev", latestDev
+                "dev", latestDev,
+                "dev-1.5", latestDev15
         )).toString());
 
         if (daily) {
             checkEverestVersionExists(latestStable);
             checkEverestVersionExists(latestBeta);
             checkEverestVersionExists(latestDev);
+            checkEverestVersionExists(latestDev15);
         }
     }
 
