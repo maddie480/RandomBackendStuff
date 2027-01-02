@@ -360,9 +360,12 @@ public class GameBananaAutomatedChecks {
         for (ModDatabase.ModLatestVersion record : database.listLatestVersions()) {
             if (!oldAlreadyChecked.contains(record.file().id)) {
                 logger.debug("Downloading {} ({}) for everest.yaml checking", record.file().mainUrl, record.file().modId);
-                try (InputStream is = ConnectionUtils.openStreamWithTimeout(record.file().mainUrl)) {
-                    FileUtils.copyToFile(is, new File("/tmp/everest_yaml_police.zip"));
-                }
+                ConnectionUtils.runWithRetry(() -> {
+                    try (InputStream is = ConnectionUtils.openStreamWithTimeout(record.file().mainUrl)) {
+                        FileUtils.copyToFile(is, new File("/tmp/everest_yaml_police.zip"));
+                    }
+                    return null;
+                });
 
                 try (ZipFile zip = ZipFileWithAutoEncoding.open("/tmp/everest_yaml_police.zip")) {
                     // find the everest.yaml name used in this mod.
